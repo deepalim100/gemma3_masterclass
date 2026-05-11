@@ -1,0 +1,24 @@
+model_id: "google/gemma-3-1b-pt"
+
+paths:
+    save_path: "outputs/gemma-3-1b-pt"
+    checkpoint_dir: "outputs/cpt/checkpoints"
+    output_dir: "outputs/cpt/final_adapter"
+    log_dir: "outputs/cpt/logs"
+
+training:
+    learning_rate: 2e-5
+    num_train_epochs: 3
+    batch_size: 1
+    grad_accum: 8
+    max_seq_length: 1024
+    packing: true
+    report_to: "wandb"
+    project_name: "gemma3-masterclass"
+    run_name: "phase1-cpt-gemma3-full-bf16"
+
+# lora:
+#     r: 16
+#     alpha: 32
+#     target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+#     dropout: 0.05

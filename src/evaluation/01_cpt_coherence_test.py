@@ -17,7 +17,7 @@ def generate_text(model_id, tokenizer, prompt, max_new_token=60):
 
 # Configuration
 BASE_MODEL = "google/gemma-3-1b-pt"
-CPT_MODEL = "outputs/cpt/final_adapter"
+CPT_MODEL = "outputs/cpt/checkpoints/checkpoint-279"
 TEST_PROMPT = "I purchased this item for my kitchen and when it arrived"
 print("="*50)
 print(f"TEST PROMPT: {TEST_PROMPT}")

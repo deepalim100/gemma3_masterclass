@@ -28,6 +28,7 @@ class SFT_LoRA_training:
         tokenizer = AutoTokenizer.from_pretrained(self.config['model']['base_gemma'])
         tokenizer.pad_token = tokenizer.eos_token
         tokenizer.padding_side = "right"
+        tokenizer.chat_template = "{{ bos_token }}{% for message in messages %}{% if message['role'] == 'user' %}{{ '<start_of_turn>user\n' + message['content'] + '<end_of_turn>\n' }}{% elif message['role'] == 'assistant' %}{{ '<start_of_turn>model\n' + message['content'] + '<end_of_turn>\n' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<start_of_turn>model\n' }}{% endif %}"
         # Load dataset
         dataset = load_dataset("json", data_files={
             "train": self.config['paths']['train_data'],
@@ -57,7 +58,7 @@ class SFT_LoRA_training:
         # Setup Training Arguments
         sft_config = SFTConfig(
             output_dir = self.config['training']['output_dir'],
-            num_train_epochs = self.config['training']['num_train_epochs'],
+            num_train_epochs = self.config['training']['num_epochs'],
             per_device_train_batch_size = self.config['training']['per_device_train_batch_size'],
             gradient_accumulation_steps=self.config['training']['gradient_accumulation_steps'],
             optim=self.config['training']['optim'],
@@ -67,9 +68,9 @@ class SFT_LoRA_training:
             save_strategy=self.config['training']['save_strategy'],
             report_to=self.config['training']['report_to'],
             run_name=self.config['training']['run_name'],
-            max_seq_length=self.config['model']['max_seq_length'],
+            max_length=self.config['model']['max_seq_length'],
             dataset_text_field="messages", # TRL looks for this in ChatML data
-            dataset_kwargs={"skip_prepare_dataset": True} 
+            # dataset_kwargs={"skip_prepare_dataset": False} 
         )
 
         # Initialize training 
@@ -77,8 +78,8 @@ class SFT_LoRA_training:
             model = model,
             train_dataset = dataset["train"],
             eval_dataset = dataset["eval"],
-            peft_config = peft_config,
-            tokenizer = tokenizer,
+            # peft_config = peft_config,
+            processing_class = tokenizer,
             args = sft_config,
         )
 

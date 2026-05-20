@@ -69,7 +69,7 @@ class SFT_LoRA_training:
             report_to=self.config['training']['report_to'],
             run_name=self.config['training']['run_name'],
             max_length=self.config['model']['max_seq_length'],
-            dataset_text_field="messages", # TRL looks for this in ChatML data
+            gradient_checkpointing=True,
             # dataset_kwargs={"skip_prepare_dataset": False} 
         )
 

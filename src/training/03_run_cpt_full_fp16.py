@@ -47,6 +47,11 @@ class Cpt_training:
         
         
         model_id = self.cpt_config["model_id"]
+        local_path = self.cpt_config["paths"].get("save_path", "outputs/gemma-3-1b-pt")
+        if os.path.exists(local_path):
+            print(f"Found local model weights at {local_path}, using them.")
+            model_id = local_path
+            
         tokenizer = AutoTokenizer.from_pretrained(model_id)
         tokenizer.pad_token = tokenizer.eos_token
         tokenizer.padding_side = "right"
